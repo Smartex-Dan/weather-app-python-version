@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skye — Weather</title>
+  <link rel="manifest" href="/static/manifest.json" />
+  <meta name="theme-color" content="#e8a838" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Skye" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body class="clear">
+
+  <div class="app">
+
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        skye
+        <span>.</span>
+      </div>
+      <button class="unit-toggle" id="unitToggle" onclick="toggleUnit()">°C / °F</button>
+    </header>
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <div class="search-row">
+        <input
+          class="search-input"
+          id="searchInput"
+          type="text"
+          placeholder="Search city..."
+          autocomplete="off"
+        />
+        <button class="search-btn" onclick="searchCity()">Search</button>
+        <button class="loc-btn" onclick="getLocation()" title="Use my location">⊕</button>
+      </div>
+      <p class="error-msg" id="errorMsg"></p>
+    </div>
+
+    <!-- Current Weather -->
+    <div class="current-card" id="currentCard">
+      <div class="current-top">
+        <div>
+          <p class="city-name" id="cityName"></p>
+          <p class="condition-text" id="conditionText"></p>
+        </div>
+        <img class="weather-icon" id="weatherIcon" src="" alt="weather icon" />
+      </div>
+
+      <!-- temp-row wraps temperature + feels like together -->
+      <div class="temp-row">
+        <div class="temp-display" id="tempDisplay"></div>
+        <div class="temp-meta">
+          <span class="feels-like">Feels like</span>
+          <span class="feels-val" id="feelsLike"></span>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-label">Humidity</span>
+          <span class="stat-val" id="humidity"></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Wind</span>
+          <span class="stat-val" id="wind"></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">High</span>
+          <span class="stat-val" id="tempHigh"></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Low</span>
+          <span class="stat-val" id="tempLow"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 Day Forecast -->
+    <div class="forecast-section" id="forecastSection">
+      <p class="section-label">5-Day Forecast</p>
+      <div class="forecast-row" id="forecastRow"></div>
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-state" id="emptyState">
+      <p class="empty-icon">🌤</p>
+      <p class="empty-text">
+        <strong>No city selected</strong>
+        Search a city or use your location
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    const BASE_URL = "{{ request.host_url }}";
+  </script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
